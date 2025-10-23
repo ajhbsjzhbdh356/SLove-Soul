@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SoulMate AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .text-shadow-sm {
+            text-shadow: 1px 1px 3px rgb(0 0 0 / 0.4);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #d6899a; /* rose-gold */
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #e15e7f; /* brand-primary-dark */
+        }
+        .custom-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #d6899a transparent; /* thumb track */
+        }
+        .scroll-fade {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+        }
+        .chat-bg {
+            background-color: #fff0f3; /* bg-cream */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fb6f92' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        @keyframes highlight-fade {
+            0% { background-color: rgba(251, 111, 146, 0.5); } /* brand-primary with opacity */
+            100% { background-color: transparent; }
+        }
+        .highlight-message {
+            animation: highlight-fade 1.5s ease-out;
+        }
+    </style>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'auth-purple': '#5f0f40',
+            'auth-maroon': '#9a031e',
+            'auth-orange': '#fb8b24',
+            'auth-rust': '#e36414',
+            'auth-teal': '#0f4c5c',
+            'brand-primary': '#fb6f92',      // Main Vibrant Pink
+            'brand-primary-dark': '#e15e7f',   // Darker Pink for hovers
+            'brand-secondary': '#ff8fab',     // Medium Pink
+            'brand-accent': '#ffb3c6',        // Lighter Accent Pink
+            'brand-cream': '#ffc2d1',         // Soft Pink for elements
+            'brand-text-dark': '#6d435a',      // Deep Brownish-Purple text
+            'bg-main': '#ffe5ec',
+            'brand-gray': '#f8f7ff',
+            'brand-teal-dark': '#0b3948',
+
+            // Consolidated colors from components
+            'brand-purple-dark': '#3c0929',
+            'bg-cream': '#fff0f3',
+            'dusty-rose': '#e1b9c2',
+            'rose-gold': '#d6899a',
+            'deep-teal': '#0f4c5c',
+            'electric-pink': '#ff7aa2',
+            'ghost-white': '#f8f7ff',
+            'midnight-blue': '#192a56',
+            'slate-gray': '#718093',
+          },
+          fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+          },
+          animation: {
+              'gradient-move': 'gradient-move 15s ease infinite',
+              'blob': 'blob 7s infinite',
+              'creds-float': 'creds-float 6s ease-in-out infinite',
+              'creds-float-rev': 'creds-float-rev 6s ease-in-out infinite',
+              'icon-float': 'icon-float 3s ease-in-out infinite',
+              'icon-wiggle': 'icon-wiggle 2s ease-in-out infinite',
+              'icon-pulse': 'icon-pulse-sm 2s ease-in-out infinite',
+          },
+          keyframes: {
+            'gradient-move': {
+                '0%, 100%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+            },
+            'blob': {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            'creds-float': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+            },
+            'creds-float-rev': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(15px)' },
+            },
+            'icon-float': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-5px)' },
+            },
+            'icon-wiggle': {
+                '0%, 100%': { transform: 'rotate(-3deg)' },
+                '50%': { transform: 'rotate(3deg)' },
+            },
+            'icon-pulse-sm': {
+                '0%, 100%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.1)' },
+            },
+          }
+        }
+      }
+    }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "firebase/": "https://aistudiocdn.com/firebase@^12.4.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-brand-gray">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
